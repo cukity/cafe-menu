@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘의 커피</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <h1 class="title">오늘의 커피</h1>
+        <p class="lede">아침에 볶은 원두로 한 잔씩 내립니다. 마실 만큼 담아 주세요.</p>
+      </header>
+
+      <ul class="menu" id="menu" aria-label="메뉴"></ul>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="history__head">
+          <h2 class="history__title" id="history-title">최근 주문</h2>
+          <button type="button" class="btn btn--line" id="history-refresh">새로 불러오기</button>
+        </div>
+        <p class="history__status" id="history-status" role="status" aria-live="polite">주문 내역을 불러오는 중입니다.</p>
+        <ol class="history__list" id="history-list"></ol>
+      </section>
+    </main>
+
+    <footer class="cartbar" aria-label="장바구니">
+      <div class="cartbar__inner">
+        <p class="cartbar__summary" aria-live="polite">
+          <span class="cartbar__count" id="cart-count">0잔</span>
+          <span class="cartbar__total" id="cart-total">0원</span>
+        </p>
+        <div class="cartbar__actions">
+          <button type="button" class="btn btn--ghost" id="clear-btn" disabled>비우기</button>
+          <button type="button" class="btn btn--order" id="order-btn" disabled>주문하기</button>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="receipt" id="receipt" aria-labelledby="receipt-title">
+      <h2 class="receipt__title" id="receipt-title">주문했어요</h2>
+      <p class="receipt__number" id="receipt-number"></p>
+      <ul class="receipt__lines" id="receipt-lines"></ul>
+      <p class="receipt__total" id="receipt-total-row"><span>합계</span><strong id="receipt-total"></strong></p>
+      <p class="receipt__note" id="receipt-note">준비되면 주문번호를 불러 드릴게요.</p>
+      <form method="dialog">
+        <button class="btn btn--order receipt__close" type="submit">확인</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
