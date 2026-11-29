@@ -19,6 +19,15 @@
       </header>
 
       <ul class="menu" id="menu" aria-label="메뉴"></ul>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="history__head">
+          <h2 class="history__title" id="history-title">최근 주문</h2>
+          <button type="button" class="btn btn--line" id="history-refresh">새로 불러오기</button>
+        </div>
+        <p class="history__status" id="history-status" role="status" aria-live="polite">주문 내역을 불러오는 중입니다.</p>
+        <ol class="history__list" id="history-list"></ol>
+      </section>
     </main>
 
     <footer class="cartbar" aria-label="장바구니">
@@ -36,9 +45,10 @@
 
     <dialog class="receipt" id="receipt" aria-labelledby="receipt-title">
       <h2 class="receipt__title" id="receipt-title">주문했어요</h2>
+      <p class="receipt__number" id="receipt-number"></p>
       <ul class="receipt__lines" id="receipt-lines"></ul>
-      <p class="receipt__total"><span>합계</span><strong id="receipt-total"></strong></p>
-      <p class="receipt__note">준비되면 이름을 불러 드릴게요.</p>
+      <p class="receipt__total" id="receipt-total-row"><span>합계</span><strong id="receipt-total"></strong></p>
+      <p class="receipt__note" id="receipt-note">준비되면 주문번호를 불러 드릴게요.</p>
       <form method="dialog">
         <button class="btn btn--order receipt__close" type="submit">확인</button>
       </form>

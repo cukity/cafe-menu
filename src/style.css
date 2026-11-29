@@ -237,6 +237,150 @@ ul {
   white-space: nowrap;
 }
 
+/* ---------- 최근 주문: 카운터에 꽂힌 주문 전표 ---------- */
+
+.history {
+  margin-top: clamp(2.25rem, 6vh, 3.5rem);
+  padding-top: clamp(1rem, 2.5vh, 1.5rem);
+  border-top: 2px solid var(--roast);
+}
+
+.history__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.history__title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.history__status {
+  max-width: 36em;
+  padding: 1rem 1.125rem;
+  border: 2px dashed rgba(58, 34, 20, 0.45);
+  border-radius: 6px;
+  color: #4a2c1a;
+  text-wrap: pretty;
+}
+
+.history__status.is-error {
+  border-color: #8a2b0c;
+  color: #6e1f05;
+  background: rgba(247, 232, 207, 0.55);
+}
+
+.history__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: clamp(0.875rem, 2vw, 1.25rem);
+  padding: 0;
+  list-style: none;
+}
+
+.ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.375rem 1.125rem 1rem;
+  background: #fffaf0;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 1px 0 var(--kraft-deep), 0 8px 18px -12px rgba(58, 34, 20, 0.5);
+  /* 위쪽 뜯어낸 자국 */
+  -webkit-mask:
+    radial-gradient(circle at 0.5rem 0, transparent 0.32rem, #000 0.34rem) 0 0 / 1rem 100% repeat-x;
+  mask:
+    radial-gradient(circle at 0.5rem 0, transparent 0.32rem, #000 0.34rem) 0 0 / 1rem 100% repeat-x;
+}
+
+.ticket.is-new {
+  background: #fff3dc;
+  box-shadow: inset 0 -4px 0 var(--orange), 0 1px 0 var(--kraft-deep), 0 8px 18px -12px rgba(58, 34, 20, 0.5);
+}
+
+.ticket__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px dashed rgba(107, 58, 30, 0.5);
+}
+
+.ticket__no {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket__no-unit {
+  margin-left: 0.125rem;
+  font-size: 1rem;
+}
+
+.ticket__time {
+  min-width: 0;
+  font-size: 0.875rem;
+  color: #5a3a26;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ticket__lines {
+  padding: 0.625rem 0 0.75rem;
+}
+
+.ticket__lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.125rem 0;
+}
+
+.ticket__qty {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.625rem;
+  border-top: 2px solid var(--roast);
+  font-variant-numeric: tabular-nums;
+  color: #4a2c1a;
+}
+
+.ticket__total strong {
+  font-size: 1.125rem;
+  color: var(--roast);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ---------- 버튼 ---------- */
 
 .btn {
@@ -316,6 +460,25 @@ ul {
 
 .btn__qty.is-on {
   display: inline-block;
+}
+
+.btn--line {
+  background: transparent;
+  color: var(--roast);
+  box-shadow: inset 0 0 0 2px var(--roast);
+}
+
+.btn--line:hover:not(:disabled) {
+  background: rgba(247, 232, 207, 0.6);
+}
+
+.btn--line:focus-visible {
+  outline-color: var(--roast);
+}
+
+.btn--line:disabled {
+  color: rgba(58, 34, 20, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(58, 34, 20, 0.35);
 }
 
 /* ---------- 하단 장바구니 ---------- */
@@ -427,6 +590,21 @@ ul {
   font-family: var(--serif);
   font-size: 1.5rem;
   margin-bottom: 1rem;
+}
+
+.receipt__number {
+  margin: -0.5rem 0 0.75rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt.is-error .receipt__title {
+  color: #8a2b0c;
+}
+
+.receipt [hidden] {
+  display: none;
 }
 
 .receipt__lines li,
